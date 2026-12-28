@@ -1,3 +1,4 @@
+from pathlib import Path
 import re
 
 import pytest
@@ -142,3 +143,10 @@ def test_about_is_about_the_person_not_a_job_list(site):
     assert "gift" not in about.lower()
     assert "Since " not in about
     assert 'href="/resume"' in about
+
+
+def test_email_button_opens_the_contact_page():
+    # A mailto link does nothing on a computer with no email app set up.
+    page = (Path(__file__).resolve().parents[1] / "templates/about.html").read_text()
+    assert '<a class="button button--primary" href="/contact">Email me</a>' in page
+    assert "mailto:" not in page
