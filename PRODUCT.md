@@ -10,7 +10,7 @@ web
 
 ## Users
 
-- **Recruiters and hiring managers** for creative jobs: video production first, brand second (owner, 2026-12-27). They arrive from LinkedIn, an application or an email signature, often on a phone, and decide in under a minute whether the candidate is worth a conversation.
+- **Recruiters and hiring managers** for creative jobs: creative marketing and visual storytelling, with video as the strongest proof (owner, 2026-12-27). They arrive from LinkedIn, an application or an email signature, often on a phone, and decide in under a minute whether the candidate is worth a conversation.
 - **The owner, Eleanor McGough**, who maintains content through SQL and content scripts rather than an admin UI.
 
 ## Product Purpose
