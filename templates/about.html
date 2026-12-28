@@ -29,7 +29,7 @@
   <section class="home-section" aria-labelledby="work-heading-{{ loop.index }}">
     <div class="wrap home-section-head"><h2 id="work-heading-{{ loop.index }}" class="display display--section">{{ name }}</h2></div>
     <ul class="scatter{% if items|length == 1 %} scatter--single{% endif %}" role="list">
-      {% for project in items %}{{ work_card(project) }}{% endfor %}
+      {% for project in items %}{{ work_card(project, preload=true) }}{% endfor %}
     </ul>
   </section>
   {% endfor %}

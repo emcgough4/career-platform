@@ -33,7 +33,7 @@ A sketchbook page. "Ellie" writes itself in pen, its last letter becomes a fligh
 
 **Type.** Viaoda Libre for titles, Archivo for reading and buttons, Reenie Beanie **only** for the numbers beside projects. No fourth font. Section titles are in sentence case with no period.
 
-**Movement.** Every movement leads somewhere. The resume has none. Reduced motion shows the finished drawings.
+**Movement.** Every movement leads somewhere. The resume has none. Reduced motion shows the finished drawings. The plane drifts: it speeds up gently, turns gradually and never jumps, even after a fast scroll.
 
 **Home.** Projects sit in named sections (`home_section`), scattered and tilted about one degree in pen-drawn frames. One trail crosses every section. `.scatter` is for home only.
 

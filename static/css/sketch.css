@@ -74,6 +74,7 @@ main { flex: 1 0 auto; }
 .ink { overflow: visible; pointer-events: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .ink .pen { stroke: var(--navy); }
 .ink .dots { stroke: var(--tan); stroke-width: 2.4; stroke-dasharray: 0.1 8.5; }
+.ink .trail-dots { fill: var(--tan); }
 .ink .plane { transition: opacity 0.4s; fill: var(--cream); stroke: var(--navy); stroke-width: 1.7; }
 .ink--name { grid-area: name; width: 100%; max-width: 46rem; }
 .ink--trail { transition: opacity 0.4s; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
@@ -122,7 +123,7 @@ main { flex: 1 0 auto; }
 @media (prefers-reduced-motion: no-preference) {
   .ink--name .reveal { animation: write 2.6s cubic-bezier(0.45, 0.05, 0.4, 1) 0.3s both; }
   .ink--name .late { animation: write 0.25s linear 2.8s both; }
-  .ink--name .fly { animation: write 1.7s cubic-bezier(0.3, 0.2, 0.3, 1) 3s both; }
+  .ink--name .fly { animation: write 3s cubic-bezier(0.45, 0.05, 0.4, 1) 3s both; }
 }
 @keyframes write { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 

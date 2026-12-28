@@ -113,3 +113,13 @@ def test_saved_resume_starts_with_name_and_contact_details(client, database):
     assert "Test Person" in block
     assert "test@example.com" in block
     assert "linkedin.com/in/test" in block
+
+
+def test_wide_home_pictures_load_before_scrolling(site):
+    # Their height isn't known until they load, so loading them mid-scroll shifts the page and the plane's trail.
+    site.add(1, "Wide", home_section="Brand", cover_image_url="/static/media/work/wide.jpg")
+    site.add(2, "Reel", home_section="Videos", cover_image_url="/static/media/work/reel.jpg",
+             project_url="https://www.instagram.com/reel/abc/")
+    html = site.get("/about").text
+    wide, reel = (re.search(rf'<img[^>]*{name}\.jpg[^>]*>', html)[0] for name in ("wide", "reel"))
+    assert "lazy" not in wide and "lazy" in reel
