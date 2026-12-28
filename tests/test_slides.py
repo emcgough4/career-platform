@@ -68,5 +68,5 @@ def test_font_study_has_its_whole_presentation():
     slides = load_slides(study["slides_path"])
     assert len(slides) == 25
     assert all((ROOT / s["src"].lstrip("/")).is_file() and s["alt"] for s in slides)
-    # Teammates are counted, not named, until they agree.
-    assert "Ellie" not in slides[0]["alt"]
+    # The whole team agreed to be named, as on the original first slide.
+    assert "Nareh, Jeremy, Ellie, Gia" in slides[0]["alt"]
