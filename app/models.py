@@ -108,6 +108,33 @@ class Project(Base):
     repository_url: Mapped[str | None] = mapped_column(String(500))
     year: Mapped[int | None] = mapped_column(Integer)
     category: Mapped[str | None] = mapped_column(String(100))
+    # Lowest first; projects without a chosen place keep 1000 and follow by id.
+    sort_order: Mapped[int] = mapped_column(Integer, default=1000, server_default="1000", nullable=False)
+    # Heading this project sits under on the home page; empty means the Work page only.
+    home_section: Mapped[str | None] = mapped_column(String(100))
+    # Folder holding a slide deck and its slides.json, shown as a viewer on the project page.
+    slides_path: Mapped[str | None] = mapped_column(String(500))
     profile: Mapped[Profile] = relationship(back_populates="projects")
     # Postgres has no default row order, so fix one (tag id, which is what SQLite showed).
     tags: Mapped[list[Tag]] = relationship(secondary=project_tags, back_populates="projects", order_by=Tag.id)
+    highlights: Mapped[list["ProjectHighlight"]] = relationship(
+        back_populates="project", cascade="all, delete-orphan",
+        order_by="ProjectHighlight.sort_order, ProjectHighlight.id",
+    )
+
+
+class ProjectHighlight(Base):
+    """One idea or part of a project, with an optional before/after picture pair."""
+
+    __tablename__ = "project_highlights"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    before_image_url: Mapped[str | None] = mapped_column(String(500))
+    before_alt: Mapped[str | None] = mapped_column(String(500))
+    after_image_url: Mapped[str | None] = mapped_column(String(500))
+    after_alt: Mapped[str | None] = mapped_column(String(500))
+    sort_order: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
+    project: Mapped[Project] = relationship(back_populates="highlights")

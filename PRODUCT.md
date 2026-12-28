@@ -10,8 +10,8 @@ web
 
 ## Users
 
-- **Recruiters and hiring managers** for marketing, social media, video and content roles *(inferred)*. They arrive from LinkedIn, an application or an email signature, often on a phone, and decide in under a minute whether the candidate is worth a conversation.
-- **The owner, Eleanor McGough**, who maintains content through SQL against SQLite rather than an admin UI.
+- **Recruiters and hiring managers** for creative jobs: video production first, brand second (owner, 2026-12-27). They arrive from LinkedIn, an application or an email signature, often on a phone, and decide in under a minute whether the candidate is worth a conversation.
+- **The owner, Eleanor McGough**, who maintains content through SQL and content scripts rather than an admin UI.
 
 ## Product Purpose
 
@@ -19,7 +19,7 @@ A personal career site for Eleanor McGough, a Marketing and Information Systems 
 
 ## Positioning
 
-She already produces the medium recruiters are hiring for: short-form vertical video, social accounts for The Loyolan, and SEO content for XDR Radiology. The site should be evidence of that eye, not only a description of it.
+Ellie notices what people are talking about, then finds a fresh way to show it. The proof is short-form video, survey and trend research, and consumer psychology work. The site should be evidence of that eye, not only a description of it.
 
 ## Operating Context
 
@@ -32,7 +32,7 @@ She already produces the medium recruiters are hiring for: short-form vertical v
 
 - No contact form or server-side mail; contact is mailto and LinkedIn.
 - Content is data-driven; templates must not hard-code biography facts.
-- Project records support cover images, tags and case-study sections, but none are published yet.
+- Project records support cover images, tags, case-study sections, before/after highlights, an order and a home section.
 - Undecided: whether to publish a downloadable PDF resume; whether to add a headshot (`photo_url`).
 
 ## Brand Commitments
@@ -42,6 +42,8 @@ She already produces the medium recruiters are hiring for: short-form vertical v
 - 2026-10-07: the owner found near-black "too dark" and chose a deep **plum** ground from five rendered options (plum, teal, oxblood, forest, indigo).
 - 2026-10-07: the owner asked to use https://josie-pivaral-portfolio.my.canva.site/work as design inspiration and to section the portfolio by topic. She chose "Plum + cream" and the "Polished middle" level: elegant serif section titles ("video."), a topic index, phone frames and cream callout notes, with no clip-art stickers or tilted collage.
 - 2026-10-22: the owner found the dark plum "too much" and asked for a **cream background with very dark brown text**. Plum is retired; the fonts, layout and Polished-middle level stay.
+- 2026-12-27: the owner approved a hand-drawn **sketchbook** look they made with Claude, because they like "the hand drawn and creative movement aspect". It replaces the fonts, colours and Polished-middle level above, and allows a third font for the numbers beside projects only.
+- 2026-12-27: the owner set the home page sections: videos, Stellar Snacks, XDR Radiology, and class work.
 - Specific complaints to never repeat: too many fonts and sizes; repeated content (the same email, links or roles shown twice on one page).
 
 ## Evidence on Hand

@@ -353,12 +353,13 @@ PaaS removed the server work but not the responsibilities that remain mine:
 ### Application code
 
 - **Redeploy a known-good commit:** `ssh ubuntu@52.71.186.61`, then `/opt/career-platform/deploy/aws/deploy.sh <good-commit>`. The script checks out that commit, syncs, migrates, restarts and checks `/health` and `/about`.
+- **If that commit is older than the newest migration:** put `SKIP_MIGRATIONS=1` in front of the command. The older commit has no file for that migration, so Alembic would otherwise stop the script before the restart. Added columns and tables don't affect older code.
 - **Through Git:** `git revert <bad-sha>`, push to `main`, then run `deploy.sh` (which deploys `origin/main` by default).
 - **Check afterwards:** `curl -s https://elliemcgough.me/about | grep -c 'Showing the latest saved profile snapshot'` should print `0`, and the pages should return 200. Logs are in `journalctl -u career-platform -n 200`.
 
 ### Database schema
 
-`deploy.sh` runs `alembic upgrade head` but never downgrades, so rolling back the code doesn't roll back a migration. To undo one, first run `alembic downgrade -1` on the server with `migrate.env` loaded, then redeploy the older commit. Both migrations have `downgrade()` functions. Dropping a column deletes its data, so save it first.
+`deploy.sh` runs `alembic upgrade head` but never downgrades, so rolling back the code doesn't roll back a migration. You rarely need to undo one that only adds columns or tables: use `SKIP_MIGRATIONS=1` as above. To undo one anyway, redeploy the older commit that way first, then run `alembic downgrade -1` with `migrate.env` loaded from a checkout that still has the migration file. All four migrations have `downgrade()` functions. Dropping a column deletes its data, so save it first.
 
 ### Data
 
@@ -509,6 +510,15 @@ Content lives in the RDS database, and there's no admin page. Pages read the dat
 ssh -i ~/.ssh/isba4775_aws ubuntu@52.71.186.61
 (set -a; . /etc/career-platform/migrate.env; set +a; psql "$DATABASE_URL")
 ```
+
+Larger content changes can go in a script under `app/content/`, which works on SQLite and Postgres. Running it again makes no duplicates, but it does overwrite later edits to the headline, the introduction and the five projects it added. The December 2026 launch content is `app/content/launch_1.py`. On the server, after a backup:
+
+```bash
+cd /opt/career-platform
+(set -a; . /etc/career-platform/migrate.env; set +a; .venv/bin/python -m app.content.launch_1)
+```
+
+Projects appear in `sort_order` (lowest first). `home_section` is the home page heading a project sits under; leave it empty to show the project only on the Work page.
 
 New tables are readable by `career_app` automatically, through `ALTER DEFAULT PRIVILEGES`. The scripts in `scripts/*.sql` use SQLite syntax (`PRAGMA`, `INSERT OR IGNORE`), so convert them before running them on RDS. Follow the steps in [Rollback → Data](#data) before any edit.
 

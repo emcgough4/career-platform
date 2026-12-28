@@ -2,7 +2,7 @@
   "profile": {
     "id": 1,
     "full_name": "Eleanor McGough",
-    "headline": "Marketing & Information Systems student \u00b7 Social media, video, and SEO content",
+    "headline": "I notice what people are talking about, then find a fresh way to show it.",
     "summary": "Marketing and Information Systems & Business Analytics student at Loyola Marymount University (May 2027), with hands-on experience leading social media for The Loyolan, producing short-form video, and creating SEO-focused content for XDR Radiology.",
     "location": "Los Angeles, CA",
     "availability": null,
@@ -11,7 +11,7 @@
     "github_url": null,
     "portfolio_url": null,
     "photo_url": "/static/media/eleanor-mcgough.jpg",
-    "introduction_text": null
+    "introduction_text": "I'm Ellie, a video producer at The Loyolan, LMU's student newspaper. I've built a life I love in college, and I'm ready to push beyond it: to bring everything I've learned into the real world and keep getting better. I graduate in May 2027 and I'm looking for work in video production and brand."
   },
   "experience": [
     {
@@ -150,6 +150,13 @@
       "category": "Tools",
       "proficiency_level": null,
       "sort_order": 13
+    },
+    {
+      "id": 14,
+      "name": "Adobe After Effects",
+      "category": "Tools",
+      "proficiency_level": null,
+      "sort_order": 14
     }
   ],
   "projects": []

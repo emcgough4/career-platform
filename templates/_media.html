@@ -33,4 +33,4 @@
 {%- endmacro %}
 
 {# Topic slug for in-page anchors, e.g. "content & strategy" -> "content-strategy". #}
-{% macro topic_id(name) -%}topic-{{ name|lower|replace(" & ", "-")|replace(" ", "-") }}{%- endmacro %}
+{% macro topic_id(name) -%}topic-{{ name|lower|replace("'", "")|replace("’", "")|replace(" & ", "-")|replace(" ", "-") }}{%- endmacro %}

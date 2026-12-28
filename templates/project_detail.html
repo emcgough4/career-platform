@@ -3,8 +3,13 @@
 {% from "_media.html" import topic_id %}
 {% block content %}
 {% set player = project.project_url|embed_url %}
-<article class="wrap case">
-  {% set is_ig = "instagram.com" in player %}
+{% set is_ig = "instagram.com" in player %}
+{# A cover that is also one of the highlight pictures shows once, in its highlight. #}
+{% set shown = project.highlights|map(attribute="before_image_url")|list + project.highlights|map(attribute="after_image_url")|list %}
+{# A deck's cover is its first slide. #}
+{% set has_media = player or (not project.slides and project.cover_image_url and project.cover_image_url not in shown) %}
+<article class="wrap case{% if not has_media %} case--wide{% endif %}">
+  {% if has_media %}
   <div class="case-media{% if player %} case-media--phone{% if is_ig %} case-media--ig{% endif %}{% elif project.cover_image_url and not project.cover_image_url|is_video %} case-media--image{% endif %}">
     {% if player %}
     <iframe class="media" src="{{ player }}" title="{{ project.title }}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
@@ -14,14 +19,46 @@
     <img class="media" src="{{ project.cover_image_url }}" alt="" width="540" height="960">
     {% endif %}
   </div>
+  {% endif %}
   <div class="case-body">
     <p class="crumb"><a href="/portfolio{% if project.category %}#{{ topic_id(project.category) }}{% endif %}">All work{% if project.category %}: {{ project.category }}{% endif %}</a></p>
     <h1 class="display display--section">{{ project.title }}</h1>
     {% if project.short_description %}<p class="lead">{{ project.short_description }}</p>{% endif %}
     {% if project.metrics %}<p class="note note--inline">{{ project.metrics }}</p>{% endif %}
-    {% for label, value in [("Overview", project.long_description), ("Challenge", project.challenge), ("Approach", project.approach), ("Process", project.process), ("Outcome", project.outcome)] %}
+    {% if project.slides %}
+    <section class="case-section deck-section" aria-labelledby="deck-heading">
+      <div class="deck-head">
+        <h2 id="deck-heading" class="title">The full presentation</h2>
+        <div class="reel-controls deck-controls" data-reel-controls hidden>
+          <span class="meta" data-reel-count>1 of {{ project.slides|length }}</span>
+          <button class="icon-button" type="button" data-reel-prev aria-label="Previous slide"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <button class="icon-button" type="button" data-reel-next aria-label="Next slide"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        </div>
+      </div>
+      <ol class="deck" data-reel tabindex="0" aria-labelledby="deck-heading">
+        {% for slide in project.slides %}
+        <li class="slide" data-reel-item><img src="{{ slide.src }}" alt="{{ slide.alt }}" width="1280" height="720" draggable="false"{% if not loop.first %} loading="lazy"{% endif %}></li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+    {% for label, value in [("Overview", project.long_description), ("Challenge", project.challenge), ("Process", project.process), ("Outcome", project.outcome)] %}
     {% if value %}<section class="case-section"><h2 class="title">{{ label }}</h2><p>{{ value }}</p></section>{% endif %}
     {% endfor %}
+    {% for item in project.highlights %}
+    <section class="case-section highlight">
+      <h2 class="title">{{ item.title }}</h2>
+      <p class="highlight-text">{{ item.body }}</p>
+      {% if item.before_image_url or item.after_image_url %}
+      <div class="highlight-pair">
+        {% for label, url, alt in [("Before", item.before_image_url, item.before_alt), ("After", item.after_image_url, item.after_alt)] %}
+        {% if url %}<figure><img src="{{ url }}" alt="{{ alt or "" }}" loading="lazy"><figcaption class="meta">{{ label }}</figcaption></figure>{% endif %}
+        {% endfor %}
+      </div>
+      {% endif %}
+    </section>
+    {% endfor %}
+    {% if project.approach %}<section class="case-section"><h2 class="title">My role</h2><p>{{ project.approach }}</p></section>{% endif %}
     {% if project.tags %}<p class="meta">{{ project.tags|join(" · ") }}</p>{% endif %}
     {% if (project.project_url and not player) or project.repository_url %}
     <div class="actions">

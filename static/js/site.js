@@ -4,7 +4,9 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 // Reel: prev/next buttons, arrow keys and drag-to-scroll on the horizontal work row.
 document.querySelectorAll("[data-reel]").forEach((reel) => {
   const controls = reel.parentElement.querySelector("[data-reel-controls]");
-  const step = () => (reel.querySelector(".card")?.getBoundingClientRect().width || 280) + 16;
+  const count = controls?.querySelector("[data-reel-count]");
+  const items = reel.querySelectorAll(".card, [data-reel-item]");
+  const step = () => (items[0]?.getBoundingClientRect().width || 280) + 28;
   const scrollByCards = (direction) =>
     reel.scrollBy({ left: direction * step(), behavior: reducedMotion.matches ? "auto" : "smooth" });
 
@@ -12,6 +14,7 @@ document.querySelectorAll("[data-reel]").forEach((reel) => {
     if (!controls) return;
     const overflow = reel.scrollWidth - reel.clientWidth > 4;
     controls.hidden = !overflow;
+    if (count) count.textContent = `${Math.round(reel.scrollLeft / step()) + 1} of ${items.length}`;
     controls.querySelector("[data-reel-prev]").disabled = reel.scrollLeft <= 4;
     controls.querySelector("[data-reel-next]").disabled = reel.scrollLeft >= reel.scrollWidth - reel.clientWidth - 4;
   };

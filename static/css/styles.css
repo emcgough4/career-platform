@@ -1,13 +1,4 @@
 @font-face {
-  font-family: "Bodoni Moda";
-  src: url("/static/fonts/bodoni-moda-latin-standard-normal.woff2") format("woff2-variations"),
-       url("/static/fonts/bodoni-moda-latin-standard-normal.woff2") format("woff2");
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Archivo";
   src: url("/static/fonts/archivo-latin-standard-normal.woff2") format("woff2-variations"),
        url("/static/fonts/archivo-latin-standard-normal.woff2") format("woff2");
@@ -17,8 +8,8 @@
   font-display: swap;
 }
 
-/* Two families (Bodoni Moda for display and section titles, Archivo for everything else), four sizes: display, section, body, meta.
-   Cream ground and dark brown ink (owner's pick, 2026-10-22); the darkest brown marks titles, primary actions and the notes beside the work. */
+/* Base layout and type. sketch.css loads after this and sets the paper-and-ink colours and hand-drawn details.
+   Viaoda Libre for titles, Archivo for reading. */
 :root {
   color-scheme: light;
   --bg: #f3eadb;
@@ -27,7 +18,7 @@
   --muted: #6b5444;
   --line: rgb(43 29 20 / 0.16);
   --accent: #2b1d14;
-  --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --serif: "Viaoda Libre", Georgia, serif;
   --font: "Archivo", "Arial Narrow", system-ui, sans-serif;
   --size-display: clamp(3.25rem, 9.5vw, 6rem);
   --size-section: clamp(2.25rem, 5vw, 3.5rem);
@@ -102,6 +93,9 @@ main:focus { outline: none; }
 .icon-button:disabled { opacity: 0.35; cursor: default; }
 .text-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 
+/* Resume: name and contact line, shown only when printed */
+.print-contact { display: none; }
+
 /* Media and empty slots */
 .media { width: 100%; height: 100%; object-fit: cover; border: 0; }
 .slot { border: 1px dashed rgb(43 29 20 / 0.3); background: var(--surface); display: grid; place-items: center; }
@@ -132,10 +126,10 @@ main:focus { outline: none; }
 .reel-controls { order: 2; }
 .reel-controls { display: flex; gap: 0.5rem; }
 .reel {
-  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(14rem, 22vw, 19rem); gap: 1rem;
+  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(14rem, 22vw, 19rem); gap: 1.75rem;
   overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
   padding-inline: max(var(--gutter), calc((100% - 80rem) / 2)); scroll-padding-inline: max(var(--gutter), calc((100% - 80rem) / 2));
-  padding-bottom: 1.25rem; scrollbar-width: thin;
+  padding-block: 0.75rem 1.25rem; scrollbar-width: thin;
 }
 .reel:focus-visible { outline-offset: -2px; }
 .reel.is-dragging { cursor: grabbing; scroll-snap-type: none; }
@@ -262,12 +256,17 @@ main:focus { outline: none; }
 }
 
 @media print {
+  .print-contact { display: block; }
+  .page-head:has(.print-contact) h1 { display: none; }
+  .print-name { font-family: var(--serif); font-size: 24pt; line-height: 1.1; }
   :root { color-scheme: light; --bg: #fff; --text: #000; --muted: #444; --line: #ccc; }
   body { font-size: 10.5pt; }
   .site-header, .site-footer, .skip-link, .print-button { display: none !important; }
   .page-head { padding-block: 0 1rem; }
   .display { font-size: 28pt; }
-  .entry { break-inside: avoid; padding-block: 0.8rem; }
+  .entry { padding-block: 0.8rem; }
+  .entry li, .entry p { break-inside: avoid; }
+  .entry h3, .entry-org, .resume h2 { break-after: avoid; }
   .resume-section + .resume-section { margin-top: 1.5rem; }
   a { text-decoration: none; }
 }

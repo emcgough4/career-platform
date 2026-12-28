@@ -43,7 +43,8 @@ def test_copies_every_row_with_types_intact(tmp_path):
     counts = copy_database(source, target)
 
     assert counts == {"profiles": 1, "tags": 1, "education": 0, "experiences": 1,
-                      "projects": 1, "skills": 0, "project_tags": 1}
+                      "projects": 1, "skills": 0, "project_tags": 1,
+                          "project_highlights": 0}
     with Session(create_engine(target)) as session:
         experience = session.scalars(select(Experience)).one()
         assert experience.is_current is True

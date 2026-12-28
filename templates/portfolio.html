@@ -2,17 +2,17 @@
 {% from "_media.html" import work_card, slot_card, topic_id %}
 {% block title %}Portfolio · {{ profile.full_name }}{% endblock %}
 {% block content %}
-{# Topics in the order their first project appears; uncategorised work collects under "more work". #}
+{# Topics in the order their first project appears; uncategorised work collects under "More work". #}
 {% set topics = [] %}
-{% for project in projects %}{% set name = project.category or "more work" %}{% if name not in topics %}{% set _ = topics.append(name) %}{% endif %}{% endfor %}
+{% for project in projects %}{% set name = project.category or "More work" %}{% if name not in topics %}{% set _ = topics.append(name) %}{% endif %}{% endfor %}
 
 <section class="wrap page-head" aria-labelledby="page-title">
-  <h1 id="page-title" class="display">work.</h1>
+  <h1 id="page-title" class="display">Work</h1>
   {% if topics|length > 1 %}
   <nav class="topics" aria-label="Work by topic">
     {% for name in topics %}
-    {% set count = projects|selectattr("category", "equalto", None if name == "more work" else name)|list|length %}
-    <a class="topic" href="#{{ topic_id(name) }}"><span class="topic-name">{{ name }}.</span><span class="topic-count">{{ count }} piece{{ "s" if count != 1 }}</span></a>
+    {% set count = projects|selectattr("category", "equalto", None if name == "More work" else name)|list|length %}
+    <a class="topic" href="#{{ topic_id(name) }}"><span class="topic-name">{{ name }}</span><span class="topic-count">{{ count }} piece{{ "s" if count != 1 }}</span></a>
     {% endfor %}
   </nav>
   {% endif %}
@@ -28,10 +28,10 @@
 {% elif projects %}
 {# Up to four pieces fill one row; larger topics scroll sideways as a reel so no row is left ragged. #}
 {% for name in topics %}
-{% set items = projects|selectattr("category", "equalto", None if name == "more work" else name)|list %}
+{% set items = projects|selectattr("category", "equalto", None if name == "More work" else name)|list %}
 <section class="topic-section" id="{{ topic_id(name) }}" aria-labelledby="{{ topic_id(name) }}-heading">
   <div class="wrap reel-head">
-    <h2 id="{{ topic_id(name) }}-heading" class="display display--section">{{ name }}.</h2>
+    <h2 id="{{ topic_id(name) }}-heading" class="display display--section">{{ name }}</h2>
     {% if items|length > 4 %}
     <div class="reel-controls" data-reel-controls hidden>
       <button class="icon-button" type="button" data-reel-prev aria-label="Previous {{ name }} work"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
@@ -42,7 +42,7 @@
   {% if items|length > 4 %}
   <ul class="reel" role="list" data-reel tabindex="0" aria-label="{{ name }} work, scroll sideways">{% for project in items %}{{ work_card(project) }}{% endfor %}</ul>
   {% else %}
-  <ul class="wrap work-grid work-grid--fit" role="list" style="--cols: {{ items|length }}">{% for project in items %}{{ work_card(project) }}{% endfor %}</ul>
+  <ul class="wrap work-grid work-grid--fit" role="list" style="--cols: {{ [items|length, 2]|max }}">{% for project in items %}{{ work_card(project) }}{% endfor %}</ul>
   {% endif %}
 </section>
 {% endfor %}

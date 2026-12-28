@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # Deploy a commit on the EC2 server. Run as ubuntu: deploy/aws/deploy.sh [git-ref]
+# To go back to a commit older than the newest migration: SKIP_MIGRATIONS=1 deploy/aws/deploy.sh <commit>
+# (that commit has no file for the migration, so Alembic would stop before the restart).
 
 ref="${1:-origin/main}"
 cd /opt/career-platform
@@ -11,12 +13,14 @@ git checkout --detach "$ref"
 UV_PYTHON=/usr/bin/python3 UV_PYTHON_PREFERENCE=only-system uv sync --locked
 
 # Migrations run as the owner role; the app itself only gets the read-only role in app.env.
-(
-  set -a
-  . /etc/career-platform/migrate.env
-  set +a
-  .venv/bin/alembic upgrade head
-)
+if [ -z "${SKIP_MIGRATIONS:-}" ]; then
+  (
+    set -a
+    . /etc/career-platform/migrate.env
+    set +a
+    .venv/bin/alembic upgrade head
+  )
+fi
 
 sudo systemctl restart career-platform
 
