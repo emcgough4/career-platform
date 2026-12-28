@@ -91,12 +91,14 @@ NEW_PROJECTS = [
         "short_description": "An opinion series I created where two Loyolan staffers debate a range of topics.",
         "long_description": (
             "In this episode, Jack and Amyli go head to head on the firing of DC Studios CEO James Gunn and what it "
-            "means for the studio's future."
+            "means for the studio's future. It got 19 comments. Our videos usually get one or two, so this one "
+            "started a conversation."
         ),
         "approach": (
             "Series created, shot and edited by me as Audience Engagement producer. Information compiled by Jack "
             "Leary (graphic designer) and Amyli Trimble (asst. Audience Engagement producer)."
         ),
+        "metrics": "19 comments",
         "category": "Video", "home_section": "I start with a simple question", "sort_order": 40, "year": 2026,
         "cover_image_url": MEDIA + "head-to-head.jpg",
         "project_url": "https://www.instagram.com/reel/Df59S5_Bvol/",

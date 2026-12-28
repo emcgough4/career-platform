@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, func, select
 from sqlalchemy.orm import Session
 
-from app.content.launch_1 import HEADLINE, INTRODUCTION, apply
+from app.content.launch_1 import HEADLINE, INTRODUCTION, NEW_PROJECTS, apply
 from app.content.home_story import BLURBS
 from app.db import Base
 from app.main import app as fastapi_app
@@ -216,3 +216,9 @@ def test_font_study_reports_its_results_honestly(session):
 def test_introduction_is_about_the_person_not_a_job_title():
     assert "I love making things" in INTRODUCTION and "at LMU" in INTRODUCTION
     assert "video producer" not in INTRODUCTION
+
+
+def test_head_to_head_shows_the_conversation_it_started():
+    series = next(p for p in NEW_PROJECTS if p["title"] == "Head to Head")
+    assert series["metrics"] == "19 comments"
+    assert "usually get one or two" in series["long_description"]
