@@ -216,6 +216,7 @@ def test_font_study_reports_its_results_honestly(session):
 def test_introduction_is_about_the_person_not_a_job_title():
     assert "I love making things" in INTRODUCTION and "at LMU" in INTRODUCTION
     assert "video producer" not in INTRODUCTION
+    assert "into the real world and keep learning and growing." in INTRODUCTION
 
 
 def test_head_to_head_shows_the_conversation_it_started():

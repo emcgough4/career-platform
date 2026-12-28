@@ -17,7 +17,7 @@ MEDIA = "/static/media/work/"
 HEADLINE = "I notice what people are talking about, then find a fresh way to show it."
 INTRODUCTION = (
     "I'm Ellie, and I love making things, whether that's a video, a brand idea or something crocheted. "
-    "I've built a life I love at LMU, and I'm ready to push beyond it: to bring everything I've learned into the real world and keep getting better. "
+    "I've built a life I love at LMU, and I'm ready to push beyond it: to bring everything I've learned into the real world and keep learning and growing. "
     "I graduate in May 2027 and I'm looking for work in creative marketing and visual storytelling."
 )
 
