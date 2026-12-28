@@ -1,0 +1,10 @@
+# Holds the website's port open while the service restarts, so visitors wait a moment instead of seeing a 502.
+[Unit]
+Description=career-platform website port
+
+[Socket]
+ListenStream=127.0.0.1:8000
+Backlog=1024
+
+[Install]
+WantedBy=sockets.target

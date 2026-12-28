@@ -13,7 +13,7 @@ def test_unit_runs_uvicorn_on_loopback_without_trusting_all_proxies():
     unit = read("career-platform.service")
     exec_start = next(line for line in unit.splitlines() if line.startswith("ExecStart="))
     assert "/opt/career-platform/.venv/bin/uvicorn app.main:app" in exec_start
-    assert "--host 127.0.0.1" in exec_start and "--port 8000" in exec_start and "--workers 2" in exec_start
+    assert "--workers 2" in exec_start
     # Unlike Railway, nginx on the same machine is the only proxy, and uvicorn trusts 127.0.0.1 by default.
     assert "0.0.0.0" not in unit and "--forwarded-allow-ips" not in unit
 
@@ -53,3 +53,13 @@ def test_deploy_script_is_executable():
 def test_deploy_script_defaults_to_main():
     # After cutover the server runs main; an explicit ref (e.g. a known-good commit) still overrides it.
     assert 'ref="${1:-origin/main}"' in read("deploy.sh").splitlines()
+
+
+def test_visitors_wait_instead_of_seeing_bad_gateway_during_a_restart():
+    # systemd owns the port, so requests queue while uvicorn restarts. nginx answers 502 if nobody is listening.
+    socket = read("career-platform.socket").splitlines()
+    assert "ListenStream=127.0.0.1:8000" in socket and "WantedBy=sockets.target" in socket
+    unit = read("career-platform.service")
+    assert "Requires=career-platform.socket" in unit.splitlines()
+    exec_start = next(line for line in unit.splitlines() if line.startswith("ExecStart="))
+    assert "--fd 3" in exec_start and "--port" not in exec_start

@@ -10,7 +10,7 @@ Since 2026-11-09, the site has run on **AWS in `us-east-1`**: one EC2 instance f
 | --- | --- |
 | EC2 instance | `t3.micro`, Ubuntu 26.04, 20 GB encrypted gp3 disk, IMDSv2 required. Elastic IP `52.71.186.61`. |
 | nginx | Listens on ports 80 and 443 and is where HTTPS ends. Let's Encrypt certificate for `elliemcgough.me` and `aws.elliemcgough.me`, renewed by `certbot.timer`. Port 80 redirects to HTTPS with a 301. |
-| App | uvicorn on `127.0.0.1:8000` with 2 workers, run by systemd (`deploy/aws/career-platform.service`) as the unprivileged user `career-app`. Code in `/opt/career-platform`, with Python 3.14.4 from Ubuntu in a `uv`-built `.venv`. |
+| App | uvicorn on `127.0.0.1:8000` with 2 workers, run by systemd (`deploy/aws/career-platform.service`) as the unprivileged user `career-app`. systemd holds the port open (`deploy/aws/career-platform.socket`), so visitors wait a moment during a restart instead of seeing "502 Bad Gateway". Code in `/opt/career-platform`, with Python 3.14.4 from Ubuntu in a `uv`-built `.venv`. |
 | Database | RDS `db.t4g.micro`, PostgreSQL 18.6, Single-AZ (`us-east-1a`), 20 GB gp3, encrypted, **not publicly accessible**, deletion protection on. |
 | Database roles | The app connects as `career_app`, which **can only read**. Migrations run as the owner `career_admin`, only from `deploy/aws/deploy.sh`. |
 | Database connection | TLS with certificate checking (`sslmode=verify-full`, RDS CA bundle) and `connect_timeout=5`. If the database can't be reached, pages fall back to the saved snapshot with a 503 within about 5 s. |
@@ -484,6 +484,8 @@ ssh -i ~/.ssh/isba4775_aws ubuntu@52.71.186.61
 /opt/career-platform/deploy/aws/deploy.sh <commit>    # or a specific commit (rollback)
 journalctl -u career-platform -n 100                  # logs
 ```
+
+`deploy.sh` doesn't copy the systemd files. After changing one, copy it to `/etc/systemd/system/` and run `sudo systemctl daemon-reload`. To stop the site completely, stop both: `sudo systemctl stop career-platform.socket career-platform`.
 
 If SSH times out, my IP has probably changed. Update the port 22 rule on the web security group to the new `/32` with the AWS CLI (profile `isba-4775`).
 
