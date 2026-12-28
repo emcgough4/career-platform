@@ -262,20 +262,22 @@ def test_outage_copy_matches_the_launch_copy():
 
 ### Task 6: Ellie's review
 
-- [ ] **Step 1:** Give Ellie the local address and ask for a check of the introduction and the five new pages, This website most of all, since that copy is a draft.
-- [ ] **Step 2:** Make the changes and rerun `uv run pytest -q`.
-- [ ] **Step 3:** Get a clear yes before Task 7.
+- [x] **Step 1:** Give Ellie the local address and ask for a check of the introduction and the five new pages, This website most of all, since that copy is a draft.
+- [x] **Step 2:** Make the changes and rerun `uv run pytest -q`.
+- [x] **Step 3:** Get a clear yes before Task 7.
 
 ### Task 7: Go live
 
 SSH timed out from the owner's network on 2026-12-27 while the site was up. Check the port 22 rule against the current IP first (README, "If SSH times out").
 
-- [ ] **Step 1:** Squash-merge to `main` (earlier commits on this branch name teammates; never push the branch itself) and push. This doesn't deploy. Record the current live commit as the rollback point.
-- [ ] **Step 2:** Take a fresh database dump on the server (README, "Fresh dump"), copy it to `backups/` and confirm `pg_restore --list` reads it.
-- [ ] **Step 3:** Run `deploy.sh`. Expected: `/health ok, /about 200`. Home still shows the old projects.
-- [ ] **Step 4:** Run the loader once on the server with `migrate.env` loaded. Expected: `created 5`. If it reports a missing title, stop. Nothing has been written.
-- [ ] **Step 5:** Check every page on https://elliemcgough.me for a 200, the new headline, all 18 projects on Work, no outage comment, and working Instagram players.
+- [x] **Step 1:** Squash-merge to `main` (earlier commits on this branch name teammates; never push the branch itself) and push. This doesn't deploy. Record the current live commit as the rollback point.
+- [x] **Step 2:** Take a fresh database dump on the server (README, "Fresh dump"), copy it to `backups/` and confirm `pg_restore --list` reads it.
+- [x] **Step 3:** Run `deploy.sh`. Expected: `/health ok, /about 200`. Home still shows the old projects.
+- [x] **Step 4:** Run the loader once on the server with `migrate.env` loaded. Expected: `created 5`. If it reports a missing title, stop. Nothing has been written.
+- [x] **Step 5:** Check every page on https://elliemcgough.me for a 200, the new headline, all 18 projects on Work, no outage comment, and working Instagram players.
 - [ ] **If something is wrong:** run `SKIP_MIGRATIONS=1 /opt/career-platform/deploy/aws/deploy.sh <recorded commit>`. Without that setting Alembic stops, because the older commit has no file for the new migration. The added columns and table don't affect the old code. Restore content from the dump only if needed.
+
+**Executed 2026-12-27 (Tasks 6–7):** the owner approved the site and the launch. Deployed `9770b49`; the rollback point is `5e3bb00`. Backup: `backups/rds-pre-sketchbook-20261227.dump` (13 projects, checksum matched). Loader: `created 5 updated 4`. Afterwards 24 of 24 live pages returned 200 without the outage copy, all 112 images and files loaded, and there were no app errors. The first deploy attempt stopped after checkout because `uv` isn't on the PATH of a direct SSH command; the README now shows the working form.
 
 ## Not in this plan
 

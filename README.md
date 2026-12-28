@@ -353,6 +353,7 @@ PaaS removed the server work but not the responsibilities that remain mine:
 ### Application code
 
 - **Redeploy a known-good commit:** `ssh ubuntu@52.71.186.61`, then `/opt/career-platform/deploy/aws/deploy.sh <good-commit>`. The script checks out that commit, syncs, migrates, restarts and checks `/health` and `/about`.
+- **As a single SSH command:** `uv` isn't on the PATH there, and the script stops after switching the files. Use `ssh ubuntu@52.71.186.61 'PATH=$HOME/.local/bin:$PATH /opt/career-platform/deploy/aws/deploy.sh <commit>'`.
 - **If that commit is older than the newest migration:** put `SKIP_MIGRATIONS=1` in front of the command. The older commit has no file for that migration, so Alembic would otherwise stop the script before the restart. Added columns and tables don't affect older code.
 - **Through Git:** `git revert <bad-sha>`, push to `main`, then run `deploy.sh` (which deploys `origin/main` by default).
 - **Check afterwards:** `curl -s https://elliemcgough.me/about | grep -c 'Showing the latest saved profile snapshot'` should print `0`, and the pages should return 200. Logs are in `journalctl -u career-platform -n 200`.
