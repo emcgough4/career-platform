@@ -184,11 +184,11 @@ NEW_PROJECTS = [
     },
     {
         "title": "Caption agent",
-        "short_description": "An agent that writes captions, so I can focus on the content.",
+        "short_description": "A class project: an agent that writes captions for a hypothetical news station.",
         "long_description": (
-            "I've written captions for journalistic videos, and it's tedious, because the style has to change for "
-            "every platform. So I built a system that does it for me. Every day at noon it writes and checks captions "
-            "for six platforms. It also answers questions about past posts."
+            "I created this agent for a hypothetical news station. I've written captions for journalistic videos, so "
+            "I know how tedious it is to change the style for every platform. Every day at noon, the agent writes and "
+            "checks captions for six platforms. It also answers questions about past posts."
         ),
         "approach": (
             "This is a class project based on a public ABC7 job posting, not work for ABC7. The daily captions use "

@@ -222,3 +222,11 @@ def test_head_to_head_shows_the_conversation_it_started():
     series = next(p for p in NEW_PROJECTS if p["title"] == "Head to Head")
     assert series["metrics"] == "19 comments"
     assert "usually get one or two" in series["long_description"]
+
+
+def test_caption_agent_is_described_as_a_project_for_a_hypothetical_station():
+    agent = next(p for p in NEW_PROJECTS if p["title"] == "Caption agent")
+    assert "hypothetical news station" in agent["short_description"]
+    assert "hypothetical news station" in agent["long_description"]
+    copy = agent["short_description"] + agent["long_description"]
+    assert "so I can focus" not in copy and "does it for me" not in copy
