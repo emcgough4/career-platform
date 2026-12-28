@@ -137,7 +137,7 @@ def test_about_is_about_the_person_not_a_job_list(site):
     html = site.get("/about").text
     about = html[html.index('class="wrap about"'):]
     assert "A little about me" in about
-    for detail in ("watercolor", "crochet", "film camera", "the loyolan", "xdr radiology", "two degrees"):
+    for detail in ("watercolor", "crochet", "film photography", "the loyolan", "xdr radiology", "two degrees"):
         assert detail in about.lower()
     assert "gift" not in about.lower()
     assert "Since " not in about
