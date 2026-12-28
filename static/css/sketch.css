@@ -126,7 +126,7 @@ main { flex: 1 0 auto; }
 }
 .about-body p { max-width: 36rem; font-size: 1.125rem; }
 .about-body p + p { margin-top: 1rem; }
-.hobbies { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; text-align: center; }
+.hobbies { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 1rem; margin: 2rem 0 0; padding: 0; list-style: none; text-align: center; }
 .hobbies li:nth-child(odd) { rotate: -1.5deg; }
 .hobbies li:nth-child(even) { rotate: 1.5deg; }
 .hobbies svg { width: min(9rem, 80%); margin-inline: auto; display: block; }
@@ -145,6 +145,7 @@ main { flex: 1 0 auto; }
 @media (max-width: 760px) {
   .hero--media .hero-grid { grid-template: "name" auto "photo" auto "copy" auto / minmax(0, 1fr); gap: 1.5rem; }
   .ink--name { width: 86%; }
+  .hobbies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-media { justify-self: center; width: calc(100% - 1.5rem); margin: 0; }
   .hero-copy { padding: 0.5rem 0 0; }
   .scatter .card:nth-child(n) { margin-top: 0; }

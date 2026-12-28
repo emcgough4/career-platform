@@ -10,7 +10,7 @@ import re
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import Profile, Project, ProjectHighlight, Skill
+from app.models import Education, Profile, Project, ProjectHighlight, Skill
 
 MEDIA = "/static/media/work/"
 
@@ -31,7 +31,8 @@ PLACEMENT = {
 
 # Loyolan shorthand that video people read as After Effects.
 CREDIT_FIELDS = ("short_description", "long_description", "challenge", "approach", "process", "outcome")
-NEW_SKILL = "Adobe After Effects"
+NEW_SKILLS = ("Adobe After Effects", "Adobe Premiere")
+OLD_GPA, GPA = "GPA 3.84", "GPA 3.89"
 
 CATEGORY_NAMES = {"video": "Video", "web design": "Web design", "content & strategy": "Content & strategy"}
 
@@ -194,9 +195,13 @@ def apply(session: Session) -> dict[str, int]:
             if text := getattr(project, field):
                 setattr(project, field, re.sub(r"\bAE\b", "Audience Engagement", text))
     skills = session.scalars(select(Skill)).all()
-    if NEW_SKILL not in [skill.name for skill in skills]:
-        last = max((skill.sort_order for skill in skills), default=0)
-        session.add(Skill(profile_id=profile.id, name=NEW_SKILL, category="Tools", sort_order=last + 1))
+    last = max((skill.sort_order for skill in skills), default=0)
+    for name in NEW_SKILLS:
+        if name not in [skill.name for skill in skills]:
+            last += 1
+            session.add(Skill(profile_id=profile.id, name=name, category="Tools", sort_order=last))
+    for item in session.scalars(select(Education).where(Education.details.contains(OLD_GPA))):
+        item.details = item.details.replace(OLD_GPA, GPA)
     for title, (section, order) in PLACEMENT.items():
         projects[title].home_section = section
         projects[title].sort_order = order

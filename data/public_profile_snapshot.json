@@ -47,7 +47,7 @@
       "field_of_study": "Marketing",
       "start_date": null,
       "end_date": "2027-05-01",
-      "details": "M-School Program \u2013 specialized track in modern digital storytelling and creative marketing. Cumulative GPA 3.84. Dean\u2019s List, Ignatius Grant, Xavier Award."
+      "details": "M-School Program \u2013 specialized track in modern digital storytelling and creative marketing. Cumulative GPA 3.89. Dean\u2019s List, Ignatius Grant, Xavier Award."
     },
     {
       "id": 2,
@@ -56,7 +56,7 @@
       "field_of_study": "Information Systems & Business Analytics",
       "start_date": null,
       "end_date": "2027-05-01",
-      "details": "Cumulative GPA 3.84."
+      "details": "Cumulative GPA 3.89."
     }
   ],
   "skills": [
@@ -157,6 +157,13 @@
       "category": "Tools",
       "proficiency_level": null,
       "sort_order": 14
+    },
+    {
+      "id": 15,
+      "name": "Adobe Premiere",
+      "category": "Tools",
+      "proficiency_level": null,
+      "sort_order": 15
     }
   ],
   "projects": []

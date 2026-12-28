@@ -9,7 +9,7 @@ from app.content.launch_1 import HEADLINE, INTRODUCTION, apply
 from app.content.home_story import BLURBS
 from app.db import Base
 from app.main import app as fastapi_app
-from app.models import Profile, Project, ProjectHighlight, Skill
+from app.models import Education, Profile, Project, ProjectHighlight, Skill
 from app.services.fallback_service import load_latest_snapshot
 from app.services.profile_service import get_public_profile_context, home_sections
 
@@ -161,17 +161,26 @@ def test_credits_spell_out_audience_engagement(session):
     assert " AE " not in new_copy(session)
 
 
-def test_after_effects_is_added_to_the_resume_once(session):
+def test_adobe_tools_are_added_to_the_resume_once(session):
     session.add(Skill(profile_id=1, name="Canva", category="Tools", sort_order=12))
     session.commit()
     apply(session)
     apply(session)
     tools = session.scalars(select(Skill.name).where(Skill.category == "Tools").order_by(Skill.sort_order)).all()
-    assert tools == ["Canva", "Adobe After Effects"]
-    assert "Adobe After Effects" in [s["name"] for s in load_latest_snapshot()["skills"]]
+    assert tools == ["Canva", "Adobe After Effects", "Adobe Premiere"]
+    assert {"Adobe After Effects", "Adobe Premiere"} <= {s["name"] for s in load_latest_snapshot()["skills"]}
 
 
 def test_every_home_heading_has_a_blurb(session):
     apply(session)
     headings = [name for name, _ in home_sections(get_public_profile_context(session)["projects"])]
     assert headings == list(BLURBS)
+
+
+def test_gpa_is_current_everywhere(session):
+    session.add(Education(profile_id=1, institution_name="LMU", degree="BBA", details="Cumulative GPA 3.84. Dean's List."))
+    session.commit()
+    apply(session)
+    assert session.scalar(select(Education.details)) == "Cumulative GPA 3.89. Dean's List."
+    details = " ".join(item["details"] or "" for item in load_latest_snapshot()["education"])
+    assert "3.89" in details and "3.84" not in details
