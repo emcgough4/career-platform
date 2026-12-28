@@ -211,3 +211,8 @@ def test_font_study_reports_its_results_honestly(session):
     assert "289 responses" in copy and "264" in copy
     assert "didn't beat" in copy and "two of our three measures" in copy and "42%" in copy
     assert " proved" not in copy
+
+
+def test_introduction_is_about_the_person_not_a_job_title():
+    assert "I love making things" in INTRODUCTION and "at LMU" in INTRODUCTION
+    assert "video producer" not in INTRODUCTION
