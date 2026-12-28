@@ -110,6 +110,8 @@ main { flex: 1 0 auto; }
   order: 3; position: static; white-space: normal; overflow: visible; max-width: none; padding: 0; background: none; box-shadow: none;
   color: var(--navy); font: 400 1.625rem/1 var(--pen);
 }
+/* Paper behind the words, so the plane's trail passes under them. */
+.scatter :is(.card-title, .card-meta, .note) { width: fit-content; background: var(--cream); box-shadow: -5px 0 var(--cream), 5px 0 var(--cream); }
 .note--inline { white-space: normal; background: none; color: var(--navy); padding: 0; font: 400 2rem/1 var(--pen); }
 .case-media--phone { border: 0; border-radius: 0; box-shadow: none; }
 

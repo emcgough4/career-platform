@@ -54,10 +54,10 @@ def new_copy(session):
 
 
 def test_apply_creates_the_new_projects_and_is_repeatable(session):
-    assert apply(session)["created"] == 7
+    assert apply(session)["created"] == 8
     highlights = session.scalar(select(func.count()).select_from(ProjectHighlight))
     assert apply(session)["created"] == 0
-    assert session.scalar(select(func.count()).select_from(Project)) == 20
+    assert session.scalar(select(func.count()).select_from(Project)) == 21
     assert session.scalar(select(func.count()).select_from(ProjectHighlight)) == highlights
 
 
@@ -69,7 +69,7 @@ def test_home_order_matches_the_design(session):
     assert [(name, [p["title"] for p in items]) for name, items in home_sections(context["projects"])] == [
         ("I catch what everyone's talking about", ["Fallapalooza × Charlie & Lola", "LMU Wrapped"]),
         ("I start with a simple question", ["Stop Sign Patrol", "Head to Head"]),
-        ("I look at why people choose", ["Stellar Snacks"]),
+        ("I look at why people choose", ["Stellar Snacks", "Can a Font Help People Cut Back?"]),
         ("I help brands show what they do", ["XDR Radiology Demo Short", "XDR Radiology Press Kit"]),
         ("I learn by building", ["Caption agent", "This website"]),
     ]
@@ -121,7 +121,7 @@ def test_every_image_exists_and_has_alt_text(session):
             if url:
                 paths.append(url)
                 assert alt, url
-    assert len(paths) == 13
+    assert len(paths) == 14
     for path in paths:
         file = ROOT / path.lstrip("/")
         assert file.is_file(), path
@@ -201,3 +201,13 @@ def test_every_xdr_blog_post_is_on_the_work_page_together(session):
     # XDR published the anxiety post at an address that names ergonomics.
     assert posts["How Patient Anxiety Influences Dental Imaging"]["project_url"] == (
         "https://xdrradiology.com/why-ergonomics-matters-in-dental-imaging/")
+
+
+def test_font_study_reports_its_results_honestly(session):
+    apply(session)
+    study = session.scalar(select(Project).where(Project.title == "Can a Font Help People Cut Back?"))
+    copy = " ".join([study.long_description, study.approach, *(h.body for h in study.highlights)])
+    assert "ran it on Prolific" in copy
+    assert "289 responses" in copy and "264" in copy
+    assert "didn't beat" in copy and "two of our three measures" in copy and "42%" in copy
+    assert " proved" not in copy

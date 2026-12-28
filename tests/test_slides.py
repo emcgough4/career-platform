@@ -61,3 +61,12 @@ def test_head_to_head_is_not_only_about_news():
     series = next(p for p in NEW_PROJECTS if p["title"] == "Head to Head")
     assert "a range of topics" in series["short_description"]
     assert "news" not in series["short_description"]
+
+
+def test_font_study_has_its_whole_presentation():
+    study = next(p for p in NEW_PROJECTS if p["title"] == "Can a Font Help People Cut Back?")
+    slides = load_slides(study["slides_path"])
+    assert len(slides) == 25
+    assert all((ROOT / s["src"].lstrip("/")).is_file() and s["alt"] for s in slides)
+    # Teammates are counted, not named, until they agree.
+    assert "Ellie" not in slides[0]["alt"]

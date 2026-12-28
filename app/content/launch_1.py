@@ -150,6 +150,37 @@ NEW_PROJECTS = [
         ],
     },
     {
+        "title": "Can a Font Help People Cut Back?",
+        "short_description": "An experiment on whether backward-leaning text helps people do less of a habit.",
+        "long_description": (
+            "Plenty of campaigns ask people to do less: less scrolling, less drinking, less spending. Earlier "
+            "research found that text leaning forward can help messages that push people to act. My team asked the "
+            "opposite question. If the words say cut back, does it help when the letters lean back too?"
+        ),
+        "approach": "Four-person class project. I created the survey and ran it on Prolific.",
+        "metrics": "264 responses analyzed",
+        "category": "Brand & consumer psychology", "home_section": "I look at why people choose",
+        "sort_order": 55, "year": 2026,
+        "cover_image_url": MEDIA + "font-study-deck/13.webp",
+        "slides_path": MEDIA + "font-study-deck",
+        "highlights": [
+            {"title": "The survey",
+             "body": "Each person named a habit they wanted to reduce, then saw one of four messages: \"cut back\" or "
+                     "\"start fresh\" wording, in upright or backward-leaning text. They rated how likely they were to "
+                     "cut back, how likely they were to stop completely, and how motivated they felt. We collected "
+                     "289 responses and analyzed 264, after removing duplicates and entries that didn't pass our "
+                     "checks."},
+            {"title": "What we found",
+             "body": "On its own, \"cut back\" wording didn't beat \"start fresh\" wording. In backward-leaning text, it "
+                     "scored higher on two of our three measures: stopping completely and motivation. It made no clear "
+                     "difference on our main one, cutting back. Only 42% of people correctly identified the slant, so "
+                     "this is an early sign that needs another test."},
+            {"title": "What we'd do next",
+             "body": "Test a stronger slant first, give everyone the same habit to reduce, and track what people "
+                     "actually do afterward."},
+        ],
+    },
+    {
         "title": "Caption agent",
         "short_description": "An agent that writes captions, so I can focus on the content.",
         "long_description": (

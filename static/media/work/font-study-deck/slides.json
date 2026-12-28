@@ -1,0 +1,102 @@
+[
+ {
+  "src": "/static/media/work/font-study-deck/01.webp",
+  "alt": "SLANTED TEXT & MESSAGE GOAL DOES TYPOGRAPHY MAKE BEHAVIOR-REDUCTION MESSAGES MORE PERSUASIVE?"
+ },
+ {
+  "src": "/static/media/work/font-study-deck/02.webp",
+  "alt": "OUR RESEARCH JOURNEY 01 Background & hypotheses 02 Study design & survey flow 03 Sample, checks & results 04 Takeaways, limitations & next steps"
+ },
+ {
+  "src": "/static/media/work/font-study-deck/03.webp",
+  "alt": "What we started with. Same time-limited offer in upright type and right-slanted type; the typeface is the only change. Right-slanted type can suggest forward motion and can affect responses to promotional offers. Mead, Richerson & Li (2020), Journal of Retailing."
+ },
+ {
+  "src": "/static/media/work/font-study-deck/04.webp",
+  "alt": "OUR RESEARCH QUESTION Prior research: right-facing text helped promotional messages encouraging action. Our extension: could left-facing text help messages encouraging people to stop or reduce a behavior? We test the combination of message goal and text slant."
+ },
+ {
+  "src": "/static/media/work/font-study-deck/05.webp",
+  "alt": "WHY MIGHT SLANT MATTER? Motion metaphor → Right slant can suggest moving forward; left may suggest pulling back. Message fit → A visual cue that matches the wording may increase persuasion. Reading direction → Different readers may associate movement with different directions. These are possible explanations; we did not measure reading direction or the mechanism."
+ },
+ {
+  "src": "/static/media/work/font-study-deck/06.webp",
+  "alt": "H1 | MESSAGE GOAL Stop messaging will be more effective than Go messaging at encouraging behavior reduction intentions and motivation. STOP > GO Compare Stop and Go across both slant conditions."
+ },
+ {
+  "src": "/static/media/work/font-study-deck/07.webp",
+  "alt": "H2 | THE ROLE OF TEXT SLANT Left-facing text will amplify the effect of Stop messaging relative to Go messaging. LEFT-SHIFTED UPRIGHT Larger Stop vs. Go gap Smaller Stop vs. Go gap Predicted interaction → the advantage of Stop should be larger with left-facing text."
+ },
+ {
+  "src": "/static/media/work/font-study-deck/08.webp",
+  "alt": "WHY IT MATTERS TO MARKETERS Typography is a simple, inexpensive design choice. Many campaigns encourage consumers to do less: reduce screen time, drink less, or spend less. Our question: could matching the direction of the font to the message make it more persuasive?"
+ },
+ {
+  "src": "/static/media/work/font-study-deck/09.webp",
+  "alt": "Real campaigns that ask us to do less Patagonia | Consume less NHS Stoptober | Quit smoking 2011 Black Friday ad in The New York Times 2026 public health campaign Could typography make these STOP messages more persuasive? Source: Patagonia (2011); image reproduced via Style Republik. | Source: DHSC Campaign Resource Centre, Stoptober 2026."
+ },
+ {
+  "src": "/static/media/work/font-study-deck/10.webp",
+  "alt": "02 Study design Variables · Survey flow · Four conditions"
+ },
+ {
+  "src": "/static/media/work/font-study-deck/11.webp",
+  "alt": "STUDY DESIGN & MEASURES 2 × 2 between-subjects experiment IV1 | Message Goal STOP: “Ease up” GO: “Step up” IV2 | Text Slant Left-shifted vs. Upright OUTCOMES (1–7 ratings) 01 Likelihood to cut back in the next 30 days 02 Likelihood to stop completely in the next 30 days 03 Motivation to do less of the named behavior"
+ },
+ {
+  "src": "/static/media/work/font-study-deck/12.webp",
+  "alt": "Survey flow 01 Consent + demographics → 02 Name a habit to reduce → 03 View one of four stimuli → 04 Three outcome ratings → 05 Attention + message checks The survey questions were identical across all four versions. Only the stimulus changed."
+ },
+ {
+  "src": "/static/media/work/font-study-deck/13.webp",
+  "alt": "LEFT-SHIFTED UPRIGHT STOP GO Four stimulus conditions"
+ },
+ {
+  "src": "/static/media/work/font-study-deck/14.webp",
+  "alt": "03 Results Sample · Manipulation checks · H1 & H2 · Robustness"
+ },
+ {
+  "src": "/static/media/work/font-study-deck/15.webp",
+  "alt": "SAMPLE AND CLEANING 289 collected → 264 analyzed Attention check: Select 4. Two approved participants failed; both were excluded. No blank outcomes. 3 Unmatched IDs 15 Not approved 5 Duplicates 2 Attention failures 25 total excluded. Manipulation-check failures stay in the main sample."
+ },
+ {
+  "src": "/static/media/work/font-study-deck/16.webp",
+  "alt": "WHO TOOK PART 264 | Participants in the main analytic sample 31.05 years | Mean age (SD = 10.03) 161 male (61.2%) · 101 female (38.4%) · 1 prefer not to say · 1 missing 88 of 263 (33.5%) first-language English | English fluency was required Top residence countries: Egypt 52 · South Africa 36 · UK 31 · India 23 · Spain 15"
+ },
+ {
+  "src": "/static/media/work/font-study-deck/17.webp",
+  "alt": "MANIPULATION CHECKS Message emphasis (1–7) Stop ≈ 2.85 | Go ≈ 4.75 Slant recognition 111 of 264 (42%) correct 153 people (58%) missed the slant. Correct by cell: Stop/Left 25%, Stop/Upright 44%, Go/Left 37%, Go/Upright 60%. Main analysis retains every manipulation-check response."
+ },
+ {
+  "src": "/static/media/work/font-study-deck/18.webp",
+  "alt": "H1 | NOT SUPPORTED Across text slants, Stop did not significantly outperform Go on any outcome (N = 264)."
+ },
+ {
+  "src": "/static/media/work/font-study-deck/19.webp",
+  "alt": "H2 | PARTIAL SUPPORT Left-shifted Stop > Go on stopping completely (p = .016**) and motivation (p = .047**). The primary cut-back interaction was not significant. The other two results are exploratory."
+ },
+ {
+  "src": "/static/media/work/font-study-deck/20.webp",
+  "alt": "ROBUSTNESS CHECKS ATTENTION CHECK Include 2 failures (N = 266) Cut back: p = .094* Stop completely: p = .009*** Motivation: p = .016*** MANIPULATION CHECK Pass both checks (N = 111) Cut back: p = .221 Stop completely: p = .143 Motivation: p = .081* H1 remained nonsignificant in both samples. MC-only and both-check filters are identical. Main sample: N = 264. * p < .10; ** p < .05; *** p < .01"
+ },
+ {
+  "src": "/static/media/work/font-study-deck/21.webp",
+  "alt": "POST HOC | MEN VS. WOMEN WOMEN (n = 101) Interaction p-values Cut back: .108 Stop: .011** Motivation: .039** MEN (n = 161) Interaction p-values Cut back: .379 Stop: .124 Motivation: .082* With left-shifted text, Stop beat Go on stopping (3.93 vs. 2.44; p = .014**) and motivation (4.41 vs. 3.17; p = .027**). The motivation interaction met the class .10 cutoff only. Neither within-slant Stop vs. Go comparison was significant. No H1 effect or direct gender moderation. All subgroup tests are post hoc. * p < .10; ** p < .05; *** p < .01"
+ },
+ {
+  "src": "/static/media/work/font-study-deck/22.webp",
+  "alt": "04 Discussion Takeaways · Limitations · Next steps"
+ },
+ {
+  "src": "/static/media/work/font-study-deck/23.webp",
+  "alt": "RESULTS TAKEAWAYS H1 → Stop wording had no statistically significant overall advantage. H2 → Left-facing text showed outcome-specific interaction evidence. Marketing → Test message and font together before applying the result widely. Weak slant recognition and exploratory outcomes mean the effects need confirmation."
+ },
+ {
+  "src": "/static/media/work/font-study-deck/24.webp",
+  "alt": "LIMITATIONS 01 Weak manipulation: only 42% identified the slant 02 Uneven cell sizes: 39–88 participants 03 Reading direction was not measured 04 Intentions and motivation, not observed behavior 05 Participants chose different behaviors 06 Multiple exploratory tests increase chance findings A null result does not prove there is no effect. Our findings apply to this particular design and sample."
+ },
+ {
+  "src": "/static/media/work/font-study-deck/25.webp",
+  "alt": "IF WE RAN IT AGAIN Manipulation → Pretest a stronger left slant and clearer response labels. Sample → Measure reading direction directly. Cell sizes → Balance the four conditions using a power analysis. Behavior → Give everyone the same behavior to reduce. Measures → Test the mechanism and track actual behavior."
+ }
+]

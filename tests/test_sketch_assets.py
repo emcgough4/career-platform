@@ -67,3 +67,10 @@ def test_alternating_home_layout_is_for_wide_screens_only():
     css = read("static/css/sketch.css")
     before = css[:css.index(".home-section:nth-of-type(even)")]
     assert before.rstrip().endswith("@media (min-width: 761px) {")
+
+
+def test_plane_trail_passes_behind_the_words_on_home_cards():
+    # On phones the dots run down the left edge, straight through the first letters of a card's text.
+    css = read("static/css/sketch.css")
+    rule = re.search(r"^\.scatter :is\(\.card-title, \.card-meta, \.note\) \{(.*?)\}", css, re.S | re.M)
+    assert rule and "background: var(--cream)" in rule[1]
