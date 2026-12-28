@@ -512,7 +512,7 @@ ssh -i ~/.ssh/isba4775_aws ubuntu@52.71.186.61
 (set -a; . /etc/career-platform/migrate.env; set +a; psql "$DATABASE_URL")
 ```
 
-Larger content changes can go in a script under `app/content/`, which works on SQLite and Postgres. Running it again makes no duplicates, but it does overwrite later edits to the headline, the introduction and the five projects it added. The December 2026 launch content is `app/content/launch_1.py`. On the server, after a backup:
+Larger content changes can go in a script under `app/content/`, which works on SQLite and Postgres. Running it again makes no duplicates, but it does overwrite later edits to the headline, the introduction and the projects it added. The December 2026 launch content is `app/content/launch_1.py`. On the server, after a backup:
 
 ```bash
 cd /opt/career-platform

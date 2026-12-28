@@ -11,7 +11,7 @@ BLURBS: dict[str, str] = {
     ),
     "I look at why people choose": "I'm interested in psychology and nudges: little changes that can have a large impact.",
     "I help brands show what they do": (
-        "At XDR Radiology, I make marketing for dental technology, from short videos to the press kit."
+        "At XDR Radiology, I make marketing for dental technology: short videos, blog posts and the press kit."
     ),
     "I learn by building": (
         "I'd never built a site from scratch. Now I've made this one, plus an agent that writes captions."

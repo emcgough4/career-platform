@@ -1,4 +1,4 @@
-"""Launch 1 content: the new introduction, five new projects, and where work sits on the home page.
+"""Launch 1 content: the new introduction, new projects, and where work sits on the home page.
 
 Usage: DATABASE_URL=... python -m app.content.launch_1
 
@@ -27,6 +27,7 @@ PLACEMENT = {
     "Stop Sign Patrol": ("I start with a simple question", 30),
     "XDR Radiology Demo Short": ("I help brands show what they do", 60),
     "XDR Radiology Press Kit": ("I help brands show what they do", 70),
+    "Is Imaging Fatigue Affecting Your Practice?": (None, 76),
 }
 
 # Loyolan shorthand that video people read as After Effects.
@@ -37,6 +38,32 @@ OLD_GPA, GPA = "GPA 3.84", "GPA 3.89"
 CATEGORY_NAMES = {"video": "Video", "web design": "Web design", "content & strategy": "Content & strategy"}
 
 NEW_PROJECTS = [
+    {
+        "title": "How Patient Anxiety Influences Dental Imaging",
+        "short_description": "A blog post for XDR Radiology on helping nervous patients feel at ease.",
+        "long_description": (
+            "Dental teams focus on getting a clear image. Patients focus on how it feels. This post looks at imaging "
+            "from the patient's side and shares small changes that can make the visit more comfortable."
+        ),
+        "approach": "Researched and written by me as a marketing intern at XDR Radiology.",
+        "category": "Content & strategy", "home_section": None, "sort_order": 72, "year": 2026,
+        "cover_image_url": MEDIA + "xdr-anxiety-blog.jpg",
+        "project_url": "https://xdrradiology.com/why-ergonomics-matters-in-dental-imaging/",
+        "highlights": [],
+    },
+    {
+        "title": "Why Ergonomics Matters in Dental Imaging",
+        "short_description": "A blog post for XDR Radiology on the physical strain of dental imaging.",
+        "long_description": (
+            "Taking dental images means awkward positions and repeated movements. This post explains how that strain "
+            "builds up over time, and why dental teams shouldn't wait for pain before doing something about it."
+        ),
+        "approach": "Researched and written by me as a marketing intern at XDR Radiology.",
+        "category": "Content & strategy", "home_section": None, "sort_order": 74, "year": 2026,
+        "cover_image_url": MEDIA + "xdr-ergonomics-blog.jpg",
+        "project_url": "https://xdrradiology.com/ergonomics-matter/",
+        "highlights": [],
+    },
     {
         "title": "LMU Wrapped",
         "short_description": "I surveyed LMU students and turned their answers into a campus-wide Wrapped.",

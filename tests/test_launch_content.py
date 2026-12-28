@@ -53,11 +53,11 @@ def new_copy(session):
     return "\n".join(parts)
 
 
-def test_apply_creates_five_projects_and_is_repeatable(session):
-    assert apply(session)["created"] == 5
+def test_apply_creates_the_new_projects_and_is_repeatable(session):
+    assert apply(session)["created"] == 7
     highlights = session.scalar(select(func.count()).select_from(ProjectHighlight))
     assert apply(session)["created"] == 0
-    assert session.scalar(select(func.count()).select_from(Project)) == 18
+    assert session.scalar(select(func.count()).select_from(Project)) == 20
     assert session.scalar(select(func.count()).select_from(ProjectHighlight)) == highlights
 
 
@@ -121,7 +121,7 @@ def test_every_image_exists_and_has_alt_text(session):
             if url:
                 paths.append(url)
                 assert alt, url
-    assert len(paths) == 11
+    assert len(paths) == 13
     for path in paths:
         file = ROOT / path.lstrip("/")
         assert file.is_file(), path
@@ -184,3 +184,20 @@ def test_gpa_is_current_everywhere(session):
     assert session.scalar(select(Education.details)) == "Cumulative GPA 3.89. Dean's List."
     details = " ".join(item["details"] or "" for item in load_latest_snapshot()["education"])
     assert "3.89" in details and "3.84" not in details
+
+
+def test_every_xdr_blog_post_is_on_the_work_page_together(session):
+    apply(session)
+    session.commit()
+    session.expire_all()
+    projects = get_public_profile_context(session)["projects"]
+    strategy = [p["title"] for p in projects if p["category"] == "Content & strategy"]
+    assert strategy == [
+        "XDR Radiology Press Kit", "How Patient Anxiety Influences Dental Imaging",
+        "Why Ergonomics Matters in Dental Imaging", "Is Imaging Fatigue Affecting Your Practice?",
+        "Loyolan Social Strategy"]
+    posts = {p["title"]: p for p in projects}
+    assert posts["Why Ergonomics Matters in Dental Imaging"]["project_url"] == "https://xdrradiology.com/ergonomics-matter/"
+    # XDR published the anxiety post at an address that names ergonomics.
+    assert posts["How Patient Anxiety Influences Dental Imaging"]["project_url"] == (
+        "https://xdrradiology.com/why-ergonomics-matters-in-dental-imaging/")
