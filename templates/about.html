@@ -27,7 +27,7 @@
 <div class="home-work" id="work">
   {% for name, items in sections %}
   <section class="home-section" aria-labelledby="work-heading-{{ loop.index }}">
-    <div class="wrap home-section-head"><h2 id="work-heading-{{ loop.index }}" class="display display--section">{{ name }}</h2></div>
+    <div class="wrap home-section-head"><h2 id="work-heading-{{ loop.index }}" class="display display--section">{{ name }}</h2>{% if blurbs[name] %}<p class="home-blurb">{{ blurbs[name] }}</p>{% endif %}</div>
     <ul class="scatter{% if items|length == 1 %} scatter--single{% endif %}" role="list">
       {% for project in items %}{{ work_card(project, preload=true) }}{% endfor %}
     </ul>
@@ -51,22 +51,27 @@
 </section>
 {% endif %}
 
-{% set current_roles = experience|selectattr("is_current")|list %}
 <section class="wrap about" aria-labelledby="about-heading">
-  <h2 id="about-heading" class="display display--section">About</h2>
+  <h2 id="about-heading" class="display display--section">A little about me</h2>
   <div class="about-body">
-    {% if current_roles or education %}
-    <ul class="facts" role="list">
-      {% for item in current_roles %}
-      <li><span class="fact-what">{{ item.role_title }}, {{ item.company_name }}</span><span class="fact-when">Since {{ item.start_date|month_year }}</span></li>
-      {% endfor %}
-      {% for group in education|groupby("institution_name") %}
-      {% set grad = group.list|map(attribute="end_date")|select|max %}
-      <li><span class="fact-what">{{ group.grouper }}{% if group.list|length > 1 %}, double degree{% endif %}</span><span class="fact-when">{% if grad %}Class of {{ grad|month_year }}{% endif %}</span></li>
-      {% endfor %}
-    </ul>
-    {% endif %}
-    {% if projects or preview_slots %}<a class="text-link" href="/resume">Full resume</a>{% endif %}
+    <p>When I'm not making videos, I'm usually making something by hand. I like art, watercoloring, crocheting and knitting, and making gifts for people.</p>
+    <p>At LMU, I'm finishing two degrees: one in marketing, and one in information systems and business analytics.</p>
+    <a class="text-link" href="/resume">Full resume</a>
   </div>
+  <ul class="hobbies" role="list">
+    <li><svg class="ink" viewBox="0 0 120 100" aria-hidden="true">
+      <path class="wash" d="M22 74C14 58 34 50 48 54C58 44 84 48 88 60C102 64 98 82 82 82C66 92 32 90 22 74Z"/>
+      <path class="pen" d="M46 68C50 58 58 56 64 60C66 66 58 72 46 68Z"/><path class="pen" d="M58 56L64 49L72 56L66 63"/><path class="pen" d="M65 49C78 36 92 22 104 10C110 6 114 10 110 16C100 30 86 44 73 56"/>
+    </svg><span>watercolors</span></li>
+    <li><svg class="ink" viewBox="0 0 120 100" aria-hidden="true">
+      <circle class="wash" cx="54" cy="56" r="31"/>
+      <path class="pen" d="M54 25C76 24 87 40 85 58C83 78 68 88 52 87C32 86 22 72 23 55C24 38 36 26 56 25"/><path class="pen" d="M29 40C46 36 68 48 80 74"/><path class="pen" d="M24 54C42 50 58 62 68 83"/><path class="pen" d="M40 29C58 30 76 42 85 58"/><path class="pen" d="M34 78C38 60 52 40 72 31"/><path class="pen" d="M46 86C48 72 60 54 80 42"/>
+      <path class="pen" d="M52 87C70 98 92 94 98 84C102 76 110 78 114 84"/><path class="pen" d="M74 34L100 8C104 3 110 8 106 12C104 14 101 13 101 11"/>
+    </svg><span>crochet and knitting</span></li>
+    <li><svg class="ink" viewBox="0 0 120 100" aria-hidden="true">
+      <path class="wash" d="M26 48L94 46L93 90L28 91Z"/>
+      <path class="pen" d="M22 34L98 32L99 47L21 49Z"/><path class="pen" d="M27 49L29 91L93 90L94 47"/><path class="pen" d="M54 33L55 91M66 33L66 90"/><path class="pen" d="M60 32C48 10 28 10 32 22C35 31 50 32 60 32C70 32 88 30 90 20C92 8 70 10 60 32"/>
+    </svg><span>handmade gifts</span></li>
+  </ul>
 </section>
 {% endblock %}

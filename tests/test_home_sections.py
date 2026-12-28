@@ -123,3 +123,21 @@ def test_wide_home_pictures_load_before_scrolling(site):
     html = site.get("/about").text
     wide, reel = (re.search(rf'<img[^>]*{name}\.jpg[^>]*>', html)[0] for name in ("wide", "reel"))
     assert "lazy" not in wide and "lazy" in reel
+
+
+def test_home_sections_open_with_their_blurb(site):
+    site.add(1, "Agent", home_section="I learn by building", sort_order=10)
+    site.add(2, "Other", home_section="No blurb yet", sort_order=20)
+    html = site.get("/about").text
+    assert html.count('class="home-blurb"') == 1
+    assert html.index("I learn by building</h2>") < html.index('class="home-blurb"') < html.index("No blurb yet</h2>")
+
+
+def test_about_is_about_the_person_not_a_job_list(site):
+    html = site.get("/about").text
+    about = html[html.index('class="wrap about"'):]
+    assert "A little about me" in about
+    for hobby in ("watercolor", "crochet", "gifts"):
+        assert hobby in about.lower()
+    assert "Since " not in about
+    assert 'href="/resume"' in about

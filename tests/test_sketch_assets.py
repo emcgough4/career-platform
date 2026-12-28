@@ -60,3 +60,10 @@ def test_header_shrinks_on_the_narrowest_phones():
     # At full size the name and three links are 367px wide, which pushed 320 and 360px phones sideways.
     phone = read("static/css/sketch.css").split("@media (max-width: 480px)")[1].split("\n}")[0]
     assert ".brand" in phone and "font-size" in phone
+
+
+def test_alternating_home_layout_is_for_wide_screens_only():
+    # It outranks the phone layout, and once shrank half the sections to thumbnails on phones.
+    css = read("static/css/sketch.css")
+    before = css[:css.index(".home-section:nth-of-type(even)")]
+    assert before.rstrip().endswith("@media (min-width: 761px) {")

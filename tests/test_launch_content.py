@@ -6,6 +6,7 @@ from sqlalchemy import create_engine, func, select
 from sqlalchemy.orm import Session
 
 from app.content.launch_1 import HEADLINE, INTRODUCTION, apply
+from app.content.home_story import BLURBS
 from app.db import Base
 from app.main import app as fastapi_app
 from app.models import Profile, Project, ProjectHighlight, Skill
@@ -66,10 +67,11 @@ def test_home_order_matches_the_design(session):
     session.expire_all()
     context = get_public_profile_context(session)
     assert [(name, [p["title"] for p in items]) for name, items in home_sections(context["projects"])] == [
-        ("Videos", ["Fallapalooza × Charlie & Lola", "LMU Wrapped", "Stop Sign Patrol", "Head to Head"]),
-        ("Brand & consumer psychology", ["Stellar Snacks"]),
-        ("XDR Radiology", ["XDR Radiology Demo Short", "XDR Radiology Press Kit"]),
-        ("Things I've built", ["Caption agent", "This website"]),
+        ("I catch what everyone's talking about", ["Fallapalooza × Charlie & Lola", "LMU Wrapped"]),
+        ("I start with a simple question", ["Stop Sign Patrol", "Head to Head"]),
+        ("I look at why people choose", ["Stellar Snacks"]),
+        ("I help brands show what they do", ["XDR Radiology Demo Short", "XDR Radiology Press Kit"]),
+        ("I learn by building", ["Caption agent", "This website"]),
     ]
     assert {p["category"] for p in context["projects"]} == {
         "Video", "Web design", "Content & strategy", "Brand & consumer psychology", "Things I've built"}
@@ -167,3 +169,9 @@ def test_after_effects_is_added_to_the_resume_once(session):
     tools = session.scalars(select(Skill.name).where(Skill.category == "Tools").order_by(Skill.sort_order)).all()
     assert tools == ["Canva", "Adobe After Effects"]
     assert "Adobe After Effects" in [s["name"] for s in load_latest_snapshot()["skills"]]
+
+
+def test_every_home_heading_has_a_blurb(session):
+    apply(session)
+    headings = [name for name, _ in home_sections(get_public_profile_context(session)["projects"])]
+    assert headings == list(BLURBS)

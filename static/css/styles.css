@@ -162,9 +162,6 @@ main:focus { outline: none; }
 
 /* Home: about */
 .about { padding-top: var(--space-section); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
-.facts { margin-block: 0 1rem; border-top: 1px solid var(--line); max-width: 42rem; }
-.facts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0.25rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
-.fact-when { color: var(--muted); font-size: var(--size-meta); font-variant-numeric: tabular-nums; }
 
 /* Inner pages */
 .page-head { padding-block: clamp(3rem, 8vw, 6rem) clamp(2.5rem, 5vw, 4rem); }
@@ -251,7 +248,6 @@ main:focus { outline: none; }
   .topic { min-height: 0; flex-direction: row; align-items: baseline; gap: 1rem; }
   .nav-links { gap: 0; }
   .nav-links a { padding: 0 0.45rem; }
-  .facts li { grid-template-columns: 1fr; }
   .actions .button { flex: 1 1 auto; }
 }
 

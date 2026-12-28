@@ -3,6 +3,7 @@ from fastapi.responses import HTMLResponse
 from sqlalchemy.orm import Session
 
 from app.db import SessionLocal
+from app.content.home_story import BLURBS
 from app.services.profile_service import home_sections, load_public_profile
 from app.templating import templates
 
@@ -22,7 +23,7 @@ def about_page(request: Request, session: Session = Depends(get_session)):
     context, fallback = load_public_profile(session)
     return templates.TemplateResponse(
         request=request, name="about.html",
-        context={**context, "sections": home_sections(context["projects"]), "fallback": fallback},
+        context={**context, "sections": home_sections(context["projects"]), "blurbs": BLURBS, "fallback": fallback},
         status_code=503 if fallback else 200,
     )
 

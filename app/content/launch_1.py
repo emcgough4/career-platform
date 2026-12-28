@@ -23,10 +23,10 @@ INTRODUCTION = (
 
 # Existing project title -> (home section, order)
 PLACEMENT = {
-    "Fallapalooza × Charlie & Lola": ("Videos", 10),
-    "Stop Sign Patrol": ("Videos", 30),
-    "XDR Radiology Demo Short": ("XDR Radiology", 60),
-    "XDR Radiology Press Kit": ("XDR Radiology", 70),
+    "Fallapalooza × Charlie & Lola": ("I catch what everyone's talking about", 10),
+    "Stop Sign Patrol": ("I start with a simple question", 30),
+    "XDR Radiology Demo Short": ("I help brands show what they do", 60),
+    "XDR Radiology Press Kit": ("I help brands show what they do", 70),
 }
 
 # Loyolan shorthand that video people read as After Effects.
@@ -45,7 +45,7 @@ NEW_PROJECTS = [
         ),
         "approach": "Surveyed, designed and edited by me as Audience Engagement producer for The Loyolan.",
         "metrics": "Survey emailed to 2,000 students",
-        "category": "Video", "home_section": "Videos", "sort_order": 20, "year": 2026,
+        "category": "Video", "home_section": "I catch what everyone's talking about", "sort_order": 20, "year": 2026,
         "cover_image_url": MEDIA + "lmu-wrapped.jpg",
         "project_url": "https://www.instagram.com/reel/DgvtXnhSYVL/",
         "highlights": [
@@ -69,7 +69,7 @@ NEW_PROJECTS = [
             "Series created, shot and edited by me as Audience Engagement producer. Information compiled by Jack "
             "Leary (graphic designer) and Amyli Trimble (asst. Audience Engagement producer)."
         ),
-        "category": "Video", "home_section": "Videos", "sort_order": 40, "year": 2026,
+        "category": "Video", "home_section": "I start with a simple question", "sort_order": 40, "year": 2026,
         "cover_image_url": MEDIA + "head-to-head.jpg",
         "project_url": "https://www.instagram.com/reel/Df59S5_Bvol/",
         "highlights": [],
@@ -87,7 +87,7 @@ NEW_PROJECTS = [
             "the pretzel count. I also designed the slides to match Stellar's brand. Concepts and art direction by "
             "me, mockups made with Gemini."
         ),
-        "category": "Brand & consumer psychology", "home_section": "Brand & consumer psychology",
+        "category": "Brand & consumer psychology", "home_section": "I look at why people choose",
         "sort_order": 50, "year": 2026,
         "cover_image_url": MEDIA + "stellar-deck/01.webp",
         "slides_path": MEDIA + "stellar-deck",
@@ -133,7 +133,7 @@ NEW_PROJECTS = [
             "This is a class project based on a public ABC7 job posting, not work for ABC7. The daily captions use "
             "one saved story. I made the decisions, and a coding agent wrote the code."
         ),
-        "category": "Things I've built", "home_section": "Things I've built", "sort_order": 80, "year": 2026,
+        "category": "Things I've built", "home_section": "I learn by building", "sort_order": 80, "year": 2026,
         "cover_image_url": MEDIA + "caption-agent.jpg",
         "highlights": [
             {"title": "My favorite part: it pushes back",
@@ -160,7 +160,7 @@ NEW_PROJECTS = [
             "I started this site with no experience building one from scratch. It taught me how many separate pieces "
             "have to work together, and how to find where a problem is by looking at what's happening."
         ),
-        "category": "Things I've built", "home_section": "Things I've built", "sort_order": 90, "year": 2026,
+        "category": "Things I've built", "home_section": "I learn by building", "sort_order": 90, "year": 2026,
         "cover_image_url": MEDIA + "this-website.jpg",
         "highlights": [
             {"title": "The look",
