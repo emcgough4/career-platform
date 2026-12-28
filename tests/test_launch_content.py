@@ -167,8 +167,8 @@ def test_adobe_tools_are_added_to_the_resume_once(session):
     apply(session)
     apply(session)
     tools = session.scalars(select(Skill.name).where(Skill.category == "Tools").order_by(Skill.sort_order)).all()
-    assert tools == ["Canva", "Adobe After Effects", "Adobe Premiere"]
-    assert {"Adobe After Effects", "Adobe Premiere"} <= {s["name"] for s in load_latest_snapshot()["skills"]}
+    assert tools == ["Canva", "Adobe After Effects", "Adobe Premiere", "Google Forms", "Prolific"]
+    assert {"Adobe After Effects", "Adobe Premiere", "Google Forms", "Prolific"} <= {s["name"] for s in load_latest_snapshot()["skills"]}
 
 
 def test_every_home_heading_has_a_blurb(session):

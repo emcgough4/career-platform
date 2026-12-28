@@ -32,7 +32,7 @@ PLACEMENT = {
 
 # Loyolan shorthand that video people read as After Effects.
 CREDIT_FIELDS = ("short_description", "long_description", "challenge", "approach", "process", "outcome")
-NEW_SKILLS = ("Adobe After Effects", "Adobe Premiere")
+NEW_SKILLS = ("Adobe After Effects", "Adobe Premiere", "Google Forms", "Prolific")
 OLD_GPA, GPA = "GPA 3.84", "GPA 3.89"
 
 CATEGORY_NAMES = {"video": "Video", "web design": "Web design", "content & strategy": "Content & strategy"}
